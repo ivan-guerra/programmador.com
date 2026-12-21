@@ -60,6 +60,7 @@ const entries = posts.map((post) => ({
       {
         entries.map(({ post, searchText }) => (
           <article class="post-entry" data-search={searchText}>
+            <a class="post-card-link" href={`/blog/${post.id}/`} aria-label={`Read ${post.data.title}`}></a>
             <header>
               <div class="post-meta">
                 <time datetime={post.data.pubDate.toISOString()}>
@@ -75,14 +76,9 @@ const entries = posts.map((post) => ({
                   </a>
                 ))}
               </div>
-              <h2>
-                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-              </h2>
+              <h2>{post.data.title}</h2>
             </header>
             <p>{post.data.description}</p>
-            <a class="read-more" href={`/blog/${post.id}/`}>
-              read post →
-            </a>
           </article>
         ))
       }

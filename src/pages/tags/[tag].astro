@@ -50,6 +50,7 @@ const getTagHref = (tagName: string) => `/tags/${encodeURIComponent(tagName)}/`;
       <div class="post-feed">
         {posts.map((post) => (
           <article class="post-entry">
+            <a class="post-card-link" href={`/blog/${post.id}/`} aria-label={`Read ${post.data.title}`}></a>
             <header>
               <div class="post-meta">
                 <time datetime={post.data.pubDate.toISOString()}>
@@ -66,9 +67,7 @@ const getTagHref = (tagName: string) => `/tags/${encodeURIComponent(tagName)}/`;
                   </a>
                 ))}
               </div>
-              <h2>
-                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-              </h2>
+              <h2>{post.data.title}</h2>
             </header>
             <div class="prose">
               <p>{post.data.description}</p>

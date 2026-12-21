@@ -238,6 +238,7 @@ main,
 }
 
 .post-entry {
+  position: relative;
   background: var(--surface);
   border: 2.5px solid var(--border);
   box-shadow: 5px 5px 0 var(--shadow);
@@ -254,14 +255,28 @@ main,
   margin: 0;
 }
 
-.post-entry h2 a {
-  color: var(--text);
-  text-decoration: none;
+.post-card-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
-.post-entry h2 a:hover {
-  background: var(--accent);
-  color: #141414;
+.post-card-link:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.post-entry:hover h2,
+.post-entry:focus-within h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.post-entry .tag-link,
+.post-entry .entry-body a {
+  position: relative;
+  z-index: 2;
 }
 
 .entry-body.entry-clamped {

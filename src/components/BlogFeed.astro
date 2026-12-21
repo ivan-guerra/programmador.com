@@ -34,6 +34,7 @@ const getTagHref = (tag: string) => `/tags/${encodeURIComponent(tag)}/`;
   {
     entries.map(({ post, Content, clamped }) => (
       <article class="post-entry">
+        <a class="post-card-link" href={`/blog/${post.id}/`} aria-label={`Read ${post.data.title}`}></a>
         <header>
           <div class="post-meta">
             <time datetime={post.data.pubDate.toISOString()}>
@@ -49,18 +50,11 @@ const getTagHref = (tag: string) => `/tags/${encodeURIComponent(tag)}/`;
               </a>
             ))}
           </div>
-          <h2>
-            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-          </h2>
+          <h2>{post.data.title}</h2>
         </header>
         <div class={`prose entry-body${clamped ? " entry-clamped" : ""}`}>
           <Content />
         </div>
-        {clamped && (
-          <a class="read-more" href={`/blog/${post.id}/`}>
-            read more →
-          </a>
-        )}
       </article>
     ))
   }

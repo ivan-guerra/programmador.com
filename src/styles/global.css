@@ -245,10 +245,6 @@ main,
   padding: 1.5rem 1.6rem;
 }
 
-.post-entry header {
-  margin-bottom: 1rem;
-}
-
 .post-entry h2 {
   font-size: 1.3rem;
   line-height: 1.4;
@@ -273,27 +269,9 @@ main,
   text-underline-offset: 3px;
 }
 
-.post-entry .tag-link,
-.post-entry .entry-body a {
+.post-entry .tag-link {
   position: relative;
   z-index: 2;
-}
-
-.entry-body.entry-clamped {
-  position: relative;
-  max-height: 24rem;
-  overflow: hidden;
-}
-
-.entry-body.entry-clamped::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 6rem;
-  background: linear-gradient(to bottom, transparent, var(--surface));
-  pointer-events: none;
 }
 
 .read-more {

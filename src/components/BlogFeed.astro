@@ -1,23 +1,11 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { render } from "astro:content";
 
 interface Props {
   posts: CollectionEntry<"blog">[];
 }
 
 const { posts } = Astro.props;
-
-const entries = await Promise.all(
-  posts.map(async (post) => {
-    const { Content } = await render(post);
-    return {
-      post,
-      Content,
-      clamped: (post.body?.length ?? 0) > 800,
-    };
-  })
-);
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString("en-US", {
@@ -32,7 +20,7 @@ const getTagHref = (tag: string) => `/tags/${encodeURIComponent(tag)}/`;
 
 <div class="post-feed">
   {
-    entries.map(({ post, Content, clamped }) => (
+    posts.map((post) => (
       <article class="post-entry">
         <a class="post-card-link" href={`/blog/${post.id}/`} aria-label={`Read ${post.data.title}`}></a>
         <header>
@@ -52,9 +40,6 @@ const getTagHref = (tag: string) => `/tags/${encodeURIComponent(tag)}/`;
           </div>
           <h2>{post.data.title}</h2>
         </header>
-        <div class={`prose entry-body${clamped ? " entry-clamped" : ""}`}>
-          <Content />
-        </div>
       </article>
     ))
   }

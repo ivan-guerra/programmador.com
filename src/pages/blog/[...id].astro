@@ -45,9 +45,6 @@ const getTagHref = (tag: string) => `/tags/${encodeURIComponent(tag)}/`;
       <h1>{post.data.title}</h1>
     </header>
     {post.data.toc && <TableOfContents headings={headings} />}
-    <div class="prose">
-      <Content />
-    </div>
     <CopyCodeButtons />
     <div class="prose">
       <Content />

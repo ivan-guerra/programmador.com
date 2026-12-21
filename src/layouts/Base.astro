@@ -52,8 +52,6 @@ const {
     </style>
   </head>
   <body>
-    <div class="trail" id="trail" aria-hidden="true"></div>
-
     <header class="site-header">
       <div class="wrap">
         <a href="/" class="site-title" aria-label="ieg archive — home">
@@ -166,95 +164,6 @@ const {
         }
       });
 
-      const trail = document.getElementById("trail");
-      const finePointer = window.matchMedia("(pointer: fine)").matches;
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      if (trail && finePointer && !reducedMotion) {
-        const COLORS = ["#ffd23f", "#6fc7e1", "#f49bab"];
-        const MAX_LIVE = 40;
-        const MIN_SIZE = 10;
-        const MAX_SIZE = 56;
-        const SPAWN_INTERVAL_MS = 40;
-        const MIN_TRAVEL_PX = 4;
-
-        let last: { x: number; y: number; t: number } | null = null;
-        let lastSpawn = 0;
-        let velocity = 0; // px/ms, smoothed
-        let live: { x: number; y: number; r: number; el: HTMLElement }[] = [];
-
-        const content = document.querySelector("main");
-
-        // Peak opacity by horizontal distance from the content column:
-        // barely visible over/near it, full strength out at the margins.
-        const peakOpacity = (x: number) => {
-          if (!content) return 0.9;
-          const rect = content.getBoundingClientRect();
-          const left = rect.left + window.scrollX;
-          const right = rect.right + window.scrollX;
-          const d = x < left ? left - x : x > right ? x - right : 0;
-          const factor = Math.min(1, d / 520);
-          return 0.9 * (0.05 + 0.95 * factor);
-        };
-
-        const spawn = (x: number, y: number, v: number) => {
-          const size = Math.max(
-            MIN_SIZE,
-            Math.min(MAX_SIZE, MAX_SIZE - v * 26)
-          );
-          const r = size / 2;
-          live = live.filter((c) => c.el.isConnected);
-          const overlaps = live.some(
-            (c) => Math.hypot(x - c.x, y - c.y) < r + c.r
-          );
-          if (overlaps) return;
-          const el = document.createElement("div");
-          el.className = "trail-circle";
-          el.style.width = `${size}px`;
-          el.style.height = `${size}px`;
-          el.style.left = `${x - size / 2}px`;
-          el.style.top = `${y - size / 2}px`;
-          el.style.background =
-            COLORS[Math.floor(Math.random() * COLORS.length)];
-          trail.appendChild(el);
-          live.push({ x, y, r, el });
-          while (trail.children.length > MAX_LIVE) {
-            trail.children[0].remove();
-          }
-          const peak = peakOpacity(x);
-          el.animate(
-            [
-              { opacity: peak, transform: "scale(1)" },
-              { opacity: peak, transform: "scale(1)", offset: 0.3 },
-              { opacity: 0, transform: "scale(0.4)" },
-            ],
-            { duration: 2500, easing: "ease-in", fill: "forwards" }
-          )
-            .finished.then(() => el.remove())
-            .catch(() => {});
-        };
-
-        window.addEventListener("pointermove", (e) => {
-          const now = performance.now();
-          const x = e.pageX;
-          const y = e.pageY;
-          if (!last) {
-            last = { x, y, t: now };
-            return;
-          }
-          const dt = now - last.t;
-          const dist = Math.hypot(x - last.x, y - last.y);
-          if (dt <= 0) return;
-          velocity = 0.7 * velocity + 0.3 * (dist / dt);
-          last = { x, y, t: now };
-          if (now - lastSpawn < SPAWN_INTERVAL_MS || dist < MIN_TRAVEL_PX)
-            return;
-          lastSpawn = now;
-          spawn(x, y, velocity);
-        });
-      }
     </script>
   </body>
 </html>

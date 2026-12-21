@@ -121,14 +121,14 @@ SSH in your `configuration.nix`. Follow these steps to connect via SSH:
 2. Edit your nix config:
 
 ```bash
-sudo nano /etc/nixos/configuration.nix`.
+sudo nano /etc/nixos/configuration.nix
 ```
 
 3. Uncomment or add the line `services.openssh.enable = true;`.
 4. Rebuild your NixOS configuration:
 
 ```bash
-sudo nixos-rebuild switch`.
+sudo nixos-rebuild switch
 ```
 
 5. On the host machine, run the following command replacing `<USERNAME>` with

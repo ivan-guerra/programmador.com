@@ -1,0 +1,81 @@
+<script>
+  document.querySelectorAll<HTMLPreElement>(".prose pre").forEach((pre) => {
+    if (["mermaid", "apexcharts"].includes(pre.dataset.language ?? "")) return;
+
+    const code = pre.querySelector("code");
+    if (!code || !pre.parentNode) return;
+
+    const wrapper = document.createElement("div");
+    const button = document.createElement("button");
+
+    wrapper.className = "copy-code-wrapper";
+    button.className = "copy-code-button";
+    button.type = "button";
+    button.textContent = "Copy";
+    button.setAttribute("aria-live", "polite");
+
+    pre.before(wrapper);
+    wrapper.append(button, pre);
+
+    let resetTimer: number | undefined;
+    button.addEventListener("click", async () => {
+      window.clearTimeout(resetTimer);
+
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? "");
+        button.textContent = "Copied!";
+      } catch {
+        button.textContent = "Copy failed";
+      }
+
+      resetTimer = window.setTimeout(() => {
+        button.textContent = "Copy";
+      }, 2000);
+    });
+  });
+</script>
+
+<style>
+  :global(.copy-code-wrapper) {
+    position: relative;
+    margin: 1.5rem 0;
+  }
+
+  :global(.prose .copy-code-wrapper pre) {
+    margin: 0;
+    padding-top: 3rem;
+  }
+
+  :global(.copy-code-button) {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid currentColor;
+    background: white;
+    color: #141414;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.8rem;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :global(.copy-code-wrapper:hover .copy-code-button),
+  :global(.copy-code-wrapper:focus-within .copy-code-button) {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  :global(.copy-code-button:focus-visible) {
+    outline: 2px solid #141414;
+    outline-offset: 2px;
+  }
+
+  @media (hover: none) {
+    :global(.copy-code-button) {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+</style>

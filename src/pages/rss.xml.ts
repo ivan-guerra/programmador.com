@@ -7,7 +7,7 @@ export async function GET(context: { site: URL | undefined }) {
   );
 
   return rss({
-    title: "ieg archive",
+    title: "programmador$",
     description: "notes on software",
     site: context.site,
     items: posts.map((post) => ({

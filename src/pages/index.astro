@@ -13,7 +13,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 const totalPages = Math.ceil(posts.length / PAGE_SIZE);
 ---
 
-<Base title="ieg archive">
+<Base title="programmador$">
   <BlogFeed posts={posts.slice(0, PAGE_SIZE)} />
   <Pagination currentPage={1} totalPages={totalPages} />
 </Base>
